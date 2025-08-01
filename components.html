@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Components</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      background: linear-gradient(to right, #6a11cb, #2575fc);
+      color: white;
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 20px;
+      animation: fadeIn 1s ease-in-out;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    .component-card {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 20px;
+      margin: 15px 0;
+      border-radius: 15px;
+      transition: transform 0.3s ease;
+    }
+    .component-card:hover {
+      transform: scale(1.03);
+    }
+    .component-title {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+    }
+    .button {
+      background: #ffffff20;
+      border: none;
+      padding: 10px 20px;
+      color: white;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-right: 10px;
+    }
+    .button:hover {
+      background: #ffffff40;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <h1>UI Components</h1>
+
+  <div class="component-card">
+    <div class="component-title">Buttons</div>
+    <button class="button">Primary</button>
+    <button class="button">Secondary</button>
+    <button class="button">Danger</button>
+  </div>
+
+  <div class="component-card">
+    <div class="component-title">Inputs</div>
+    <input type="text" placeholder="Text input" class="button">
+    <input type="email" placeholder="Email input" class="button">
+  </div>
+
+  <div class="component-card">
+    <div class="component-title">Dropdown</div>
+    <select class="button">
+      <option>Select option</option>
+      <option>Option 1</option>
+      <option>Option 2</option>
+    </select>
+  </div>
+
+  <div class="component-card">
+    <div class="component-title">Chart Example</div>
+    <canvas id="componentChart" height="100"></canvas>
+  </div>
+
+  <script>
+    const ctx = document.getElementById('componentChart');
+    new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: ['HTML', 'CSS', 'JS', 'React'],
+        datasets: [{
+          label: 'Skill Level',
+          data: [80, 70, 90, 60],
+          backgroundColor: ['rgba(255, 99, 132, 0.6)', 'rgba(54, 162, 235, 0.6)', 'rgba(255, 206, 86, 0.6)', 'rgba(75, 192, 192, 0.6)']
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { labels: { color: 'white' } } },
+        scales: {
+          x: { ticks: { color: 'white' } },
+          y: { ticks: { color: 'white' } }
+        }
+      }
+    });
+  </script>
+</body>
+</html>

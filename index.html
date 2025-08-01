@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Commerce Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --secondary: #6366f1;
+      --accent: #ec4899;
+      --bg: #f9fafb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --shadow: rgba(0, 0, 0, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      display: flex;
+    }
+
+    aside {
+      width: 260px;
+      background: linear-gradient(180deg, var(--primary), var(--secondary));
+      color: white;
+      height: 100vh;
+      padding: 30px 20px;
+      position: sticky;
+      top: 0;
+      box-shadow: 5px 0 15px rgba(0, 0, 0, 0.1);
+    }
+  body.dark-mode {
+    background-color: #1f2937;
+    color: #f3f4f6;
+  }
+  body.dark-mode header {
+    background-color: #374151;
+  }
+  body.dark-mode a {
+    color: #e0e7ff;
+  }
+    aside h3 {
+      font-size: 20px;
+      margin-bottom: 25px;
+    }
+
+    aside ul li {
+      margin: 8px 0;
+      padding: 10px 15px;
+      border-radius: 10px;
+      transition: 0.3s;
+      cursor: pointer;
+    }
+
+    aside ul li:hover,
+    aside ul li strong {
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    header {
+      background: var(--card);
+      width: 100%;
+      padding: 20px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 12px var(--shadow);
+      z-index: 10;
+      position: sticky;
+      top: 0;
+    }
+
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .content {
+      padding: 30px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 25px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 25px;
+      box-shadow: 0 10px 25px var(--shadow);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 40px var(--shadow);
+    }
+
+    .card h4 {
+      margin-bottom: 12px;
+      font-size: 18px;
+      color: var(--primary);
+    }
+
+    .highlight-list li {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      color: var(--text);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    th, td {
+      padding: 12px 10px;
+      border-bottom: 1px solid #e5e7eb;
+      text-align: left;
+    }
+
+    th {
+      background: #f3f4f6;
+    }
+
+    .status {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      color: white;
+    }
+.mmm{
+text-decoration: none;
+color: white;
+
+
+
+}
+    .pending { background-color: #f59e0b; }
+    .completed { background-color: #10b981; }
+    .inprogress { background-color: #3b82f6; }
+    .onhold { background-color: #6b7280; }
+
+    button {
+      background: var(--accent);
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      color: white;
+      font-weight: 600;
+      margin-right: 10px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #db2777;
+    }
+  </style>
+</head>
+<body>
+  <aside>
+    <h3>MENU</h3>
+   <ul>
+  <li>
+    <a class="mmm"  href="#">Dashboards</a>
+    <ul>
+      <li><a  class="mmm" href="analytics.html">Analytics</a></li>
+      <li><a class="mmm" href="commerce.html"><strong>Commerce</strong></a></li>
+      <li><a class="mmm" href="sales.html">Sales</a></li>
+    </ul>
+  </li>
+  
+  <li>
+    <a class="mmm" href="#">UI COMPONENTS</a>
+    <ul>
+      <li><a  class="mmm"href="elements.html">Elements</a></li>
+      <li><a class="mmm" href="components.html">Components</a></li>
+      <li><a class="mmm" href="tables.html">Tables</a></li>
+    </ul>
+
+  </aside>
+  <div class="main">
+   <header style="gap: 2rem;">
+  <div>
+    <strong style="font-size: 22px; color: var(--primary)">💼 Commerce Dashboard</strong><br />
+  </div>
+  
+  <nav style="display: flex; gap: 20px; align-items: center;">
+    <a href="#" style="text-decoration: none; color: var(--text); font-weight: 600;">🏠 Dashboard</a>
+    <a href="#" style="text-decoration: none; color: var(--text); font-weight: 600;">📈 Reports</a>
+    <a href="#" style="text-decoration: none; color: var(--text); font-weight: 600;">⚙️ Settings</a>
+    <input type="text" placeholder="🔍 Search..." style="padding: 6px 12px; border-radius: 8px; border: 1px solid #ddd;" />
+       <div style="display: flex; align-items: center; gap: 8px;">
+ <img src="https://i.pravatar.cc/40" alt="user" style="width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--primary);" />
+    </div>
+  </nav>
+</header>
+
+    <div class="content">
+      <div class="card">
+        <h4>Income Report</h4>
+        <canvas id="incomeChart"></canvas>
+      </div>
+      <div class="card">
+        <h4>Target Sales</h4>
+        <p>Orders: <strong>366</strong> – Monthly Target 100%</p>
+        <p>Income: <strong>$2797</strong> – Monthly Target 100%</p>
+      </div>
+      <div class="card">
+        <h4>Highlights</h4>
+        <ul class="highlight-list">
+          <li>Beck Collier (#132) <span>$750</span></li>
+          <li>Angelo Hume (#53) <span>$542</span></li>
+          <li>Saim Melendez (#123) <span>$874</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>Monthly Statistics</h4>
+        <canvas id="monthlyChart"></canvas>
+      </div>
+      <div class="card" style="grid-column: 1 / -1">
+        <h4>Simple Table</h4>
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Status</th>
+              <th>Name</th>
+              <th>Progress</th>
+              <th>Sales</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>#345</td><td><span class="status pending">PENDING</span></td><td>John Doe</td><td>▮▮▮</td><td>▮▮▮</td><td>...</td></tr>
+            <tr><td>#347</td><td><span class="status completed">COMPLETED</span></td><td>Ruben Tillman</td><td>▮▮▮▮</td><td>▮▮▮▮</td><td>...</td></tr>
+            <tr><td>#321</td><td><span class="status inprogress">IN PROGRESS</span></td><td>Elliot Huber</td><td>▮▮</td><td>▮▮</td><td>...</td></tr>
+            <tr><td>#55</td><td><span class="status onhold">ON HOLD</span></td><td>Vinnie Wagstaff</td><td>▮</td><td>▮</td><td>...</td></tr>
+          </tbody>
+        </table>
+        <br />
+        <button>Delete</button>
+        <button>Add New Entry</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    const incomeChart = new Chart(document.getElementById('incomeChart'), {
+      type: 'bar',
+      data: {
+        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+        datasets: [
+          {
+            label: 'Marine',
+            data: [65, 59, 80, 81, 56, 55],
+            backgroundColor: '#4f46e5'
+          },
+          {
+            label: 'Striking',
+            data: [28, 48, 40, 19, 86, 27],
+            backgroundColor: '#ec4899'
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: {
+            position: 'top'
+          },
+          title: {
+            display: false
+          }
+        }
+      }
+    });
+
+    const monthlyChart = new Chart(document.getElementById('monthlyChart'), {
+      type: 'line',
+      data: {
+        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+        datasets: [
+          {
+            label: 'Revenue',
+            data: [50, 60, 70, 80, 90, 100],
+            fill: true,
+            backgroundColor: 'rgba(99, 102, 241, 0.2)',
+            borderColor: '#6366f1',
+            tension: 0.3
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: {
+            display: false
+          }
+        }
+      }
+    });
+      function toggleTheme() {
+    document.body.classList.toggle("dark-mode");
+  }
+
+  function toggleLang() {
+    const btn = document.querySelector("button[onclick='toggleLang()']");
+    btn.textContent = btn.textContent.includes("EN") ? "🌐 AR" : "🌐 EN";
+  }
+  </script>
+</body>
+</html>

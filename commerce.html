@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Commerce Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+    body {
+      background: linear-gradient(to right, #6a11cb, #2575fc);
+      color: white;
+      padding: 2rem;
+    }
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 2rem;
+      text-align: center;
+      animation: fadeInDown 1s ease-in-out;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 1.5rem;
+      border-radius: 1rem;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+      transition: transform 0.3s ease;
+      animation: fadeInUp 1s ease-in-out;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+    }
+    .card h2 {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+    .card p {
+      font-size: 2rem;
+      font-weight: bold;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 10px;
+      overflow: hidden;
+      animation: fadeIn 1s ease-in-out;
+    }
+    th, td {
+      padding: 1rem;
+      text-align: left;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    th {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <h1>📦 Commerce Dashboard</h1>
+  <div class="stats">
+    <div class="card"><h2>Total Revenue</h2><p>$124,000</p></div>
+    <div class="card"><h2>Orders</h2><p>1,245</p></div>
+    <div class="card"><h2>Products Sold</h2><p>3,218</p></div>
+    <div class="card"><h2>New Customers</h2><p>528</p></div>
+    <div class="card"><h2>Conversion Rate</h2><p>4.8%</p></div>
+    <div class="card"><h2>Abandoned Carts</h2><p>142</p></div>
+  </div>
+  <h2 style="margin-bottom: 1rem;">🧾 Recent Orders</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Order ID</th>
+        <th>Customer</th>
+        <th>Status</th>
+        <th>Total</th>
+        <th>Date</th>
+      </tr>
+    </thead>
+    <tbody id="orders-table">
+      <!-- JavaScript will populate this -->
+    </tbody>
+  </table>
+
+  <script>
+    const orders = [
+      { id: '#ORD1234', customer: 'Ali', status: 'Completed', total: '$320.50', date: '2025-07-25' },
+      { id: '#ORD1235', customer: 'Sara', status: 'Pending', total: '$128.00', date: '2025-07-25' },
+      { id: '#ORD1236', customer: 'Mohamed', status: 'Cancelled', total: '$89.99', date: '2025-07-24' },
+      { id: '#ORD1237', customer: 'Youssef', status: 'Completed', total: '$640.00', date: '2025-07-24' },
+    ];
+
+    const table = document.getElementById("orders-table");
+    orders.forEach(order => {
+      const row = document.createElement("tr");
+      row.innerHTML = `
+        <td>${order.id}</td>
+        <td>${order.customer}</td>
+        <td>${order.status}</td>
+        <td>${order.total}</td>
+        <td>${order.date}</td>
+      `;
+      table.appendChild(row);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UI Elements</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #8e2de2, #4a00e0);
+      color: white;
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      max-width: 1200px;
+      margin: auto;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+      animation: fadeInDown 1s ease-in-out;
+    }
+    .card {
+      background-color: rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 20px;
+      margin: 20px 0;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+    }
+    button, input, select {
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      margin: 10px;
+      font-size: 16px;
+    }
+    button {
+      background: #ffffff33;
+      color: white;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background: #ffffff55;
+    }
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>UI Elements</h1>
+
+    <div class="card">
+      <h2>Buttons</h2>
+      <button>Primary</button>
+      <button style="background:#4caf50;">Success</button>
+      <button style="background:#f44336;">Danger</button>
+    </div>
+
+    <div class="card">
+      <h2>Form Inputs</h2>
+      <input type="text" placeholder="Enter text here" />
+      <input type="email" placeholder="Enter email" />
+      <input type="password" placeholder="Enter password" />
+    </div>
+
+    <div class="card">
+      <h2>Select & Dropdown</h2>
+      <select>
+        <option>Option 1</option>
+        <option>Option 2</option>
+        <option>Option 3</option>
+      </select>
+    </div>
+  </div>
+
+  <script>
+    document.querySelectorAll("button").forEach(btn => {
+      btn.addEventListener("click", () => alert(`You clicked on: ${btn.textContent}`));
+    });
+  </script>
+</body>
+</html>
